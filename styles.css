@@ -48,81 +48,30 @@ a {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 32px;
   min-height: 78px;
   padding: 24px 128px 0;
   background: #fff;
 }
 
 .kompas-logo {
-  position: relative;
-  display: inline-block;
-  min-width: 306px;
-  color: var(--blue);
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  letter-spacing: -1px;
-  line-height: 0.82;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
 }
 
-.kompas-logo .anniversary {
-  display: inline-block;
-  margin-right: 2px;
-  color: #0b6fb8;
-  font-size: 42px;
-  font-weight: 400;
-  letter-spacing: -5px;
-}
-
-.kompas-logo .anniversary::after {
-  content: "";
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  margin: 0 1px -1px -5px;
-  border: 5px solid #d6b72c;
-  border-radius: 50%;
-}
-
-.kompas-word {
-  font-size: 50px;
-  font-weight: 700;
-}
-
-.dot-id {
-  display: inline-grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  margin-left: 2px;
-  color: #005a9c;
-  font-family: "PT Sans", Arial, sans-serif;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -1px;
-  vertical-align: 12px;
-  background: #f5c400;
-  border-radius: 50%;
-}
-
-.kompas-logo small {
-  position: absolute;
-  left: 119px;
-  top: 46px;
-  color: #005a9c;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 8px;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  white-space: nowrap;
+.kompas-logo img {
+  display: block;
+  width: auto;
+  height: 32px;
 }
 
 .main-nav {
   display: flex;
   gap: 63px;
   align-items: flex-start;
+  justify-content: flex-end;
+  flex: 1;
   margin-top: 6px;
   color: #777;
   font-size: 20px;
@@ -162,84 +111,42 @@ a {
 }
 
 .series-logo {
-  display: inline-flex;
-  gap: 18px;
-  align-items: center;
+  display: block;
+  width: auto;
+  height: 112px;
   margin-bottom: 62px;
-}
-
-.mark {
-  position: relative;
-  width: 82px;
-  height: 82px;
-}
-
-.mark span {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-radius: 2px;
-}
-
-.mark span:nth-child(1) { top: 0; left: 33px; background: #3e79b7; transform: rotate(15deg); }
-.mark span:nth-child(2) { top: 30px; left: 0; background: #31a769; transform: rotate(-9deg); }
-.mark span:nth-child(3) { top: 21px; left: 38px; background: #db454b; transform: rotate(45deg); }
-.mark span:nth-child(4) { top: 51px; left: 16px; background: #f3c738; transform: rotate(34deg); }
-.mark span:nth-child(5) { top: 54px; left: 51px; background: #f47a34; transform: rotate(18deg); }
-
-.series-text {
-  text-align: left;
-  line-height: 0.86;
-}
-
-.series-text strong {
-  display: block;
-  font-size: 45px;
-  font-weight: 700;
-  letter-spacing: -2px;
-}
-
-.series-text small {
-  display: block;
-  margin-top: 9px;
-  color: #747474;
-  font-size: 9px;
-  letter-spacing: 0;
-  text-align: right;
-}
-
-.series-text b {
-  color: #2265af;
-  font-size: 17px;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
 }
 
 .hero h1 {
   margin: 0 auto 39px;
   font-family: "Lora", Georgia, serif;
-  font-size: clamp(30px, 3vw, 43px);
+  font-size: 36px;
   line-height: 1.34;
   letter-spacing: -0.3px;
   overflow-wrap: break-word;
 }
 
 .lead {
-  max-width: 1110px;
+  max-width: 908px;
   margin: 0 auto 45px;
   color: var(--muted);
-  font-size: clamp(17px, 1.55vw, 22px);
+  font-size: 20px;
 }
 
 .voucher-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(300px, 574px));
+  grid-template-columns: repeat(2, 356px);
   justify-content: center;
-  gap: 40px;
+  gap: 16px;
 }
 
 .voucher-card {
   position: relative;
-  min-height: 376px;
-  padding: 57px 42px 31px;
+  min-height: 0;
+  padding: 38px 16px 16px;
   text-align: left;
   background: #fff;
   border: 1px solid #c7c7c7;
@@ -249,16 +156,16 @@ a {
 
 .voucher-card.featured {
   border: 3px solid var(--yellow);
-  padding: 55px 39px 28px;
+  padding: 36px 14px 14px;
 }
 
 .ribbon {
   position: absolute;
-  top: -23px;
-  left: 37px;
-  padding: 9px 16px;
+  top: -16px;
+  left: 18px;
+  padding: 6px 10px;
   color: #1e1e1e;
-  font-size: 14px;
+  font-size: 10px;
   font-weight: 700;
   background: var(--yellow);
   border-radius: 5px;
@@ -267,116 +174,69 @@ a {
 .voucher-logos {
   display: flex;
   align-items: center;
-  min-height: 64px;
-  margin-bottom: 27px;
-  gap: 15px;
+  min-height: 44px;
+  margin-bottom: 18px;
+  gap: 8px;
 }
 
 .voucher-logos.multi {
-  gap: 13px;
+  gap: 5px;
 }
 
-.bandoeng {
-  color: #2862a3;
-  font-size: 13px;
-  line-height: 0.86;
+.voucher-logos img {
+  display: block;
+  width: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
-.bandoeng b {
-  color: #275b99;
-  font-size: 23px;
-  letter-spacing: -1px;
+.logo-bandoenk {
+  height: 34px;
 }
 
-.suro {
-  color: #0fa45f;
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 0.77;
+.logo-suroboyo {
+  height: 39px;
 }
 
-.suro b {
-  color: #1d5b99;
-}
-
-.tangerang {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 53px;
-  color: #fff;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 0.8;
-  background: #285b9c;
-}
-
-.semarang {
-  color: #c61f26;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 0.85;
-}
-
-.plus {
-  color: #006dcb;
-  font-size: 39px;
-  font-weight: 700;
-}
-
-.device-icon {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 55px;
+.logo-tangerang {
   height: 45px;
-  color: #31599b;
-  font-size: 20px;
-  font-weight: 700;
-  border: 3px solid #1e7bd8;
 }
 
-.device-icon::before,
-.device-icon::after {
-  content: "";
-  position: absolute;
-  bottom: -9px;
-  width: 25px;
-  height: 35px;
-  border: 3px solid #1e7bd8;
-  background: #fff;
+.logo-semarang {
+  height: 38px;
 }
 
-.device-icon::before { left: -20px; }
-.device-icon::after { right: -20px; }
+.logo-kompid {
+  height: 38px;
+}
 
 .voucher-card h2 {
-  margin: 0 0 15px;
-  font-size: 24px;
+  margin: 0 0 8px;
+  font-size: 18px;
   line-height: 1.25;
 }
 
 .price {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
 .price span {
   color: var(--orange);
-  font-size: 26px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .price del {
-  margin-left: 7px;
+  margin-left: 5px;
   color: #a5a5a5;
-  font-size: 18px;
+  font-size: 14px;
 }
 
 .desc {
-  min-height: 58px;
-  margin: 0 0 19px;
+  min-height: 47px;
+  margin: 0 0 12px;
   color: #737373;
-  font-size: 18px;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -384,8 +244,8 @@ a {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 62px;
-  font-size: 19px;
+  height: 40px;
+  font-size: 14px;
   font-weight: 700;
   border-radius: 4px;
 }
@@ -411,7 +271,7 @@ a {
 .section-title {
   margin: 0 0 27px;
   text-align: center;
-  font-size: clamp(27px, 2.4vw, 34px);
+  font-size: 30px;
   line-height: 1.2;
 }
 
@@ -420,7 +280,7 @@ a {
   margin: 0 auto;
   color: var(--muted);
   text-align: center;
-  font-size: clamp(17px, 1.55vw, 22px);
+  font-size: 20px;
 }
 
 .benefit-table {
@@ -505,17 +365,19 @@ a {
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(4, minmax(240px, 354px));
+  grid-template-columns: repeat(4, 213px);
   justify-content: center;
-  gap: 35px;
+  justify-items: center;
+  gap: 16px;
   margin-top: 77px;
 }
 
 .race-card {
   position: relative;
   display: grid;
-  grid-template-rows: 230px auto;
-  min-height: 463px;
+  grid-template-rows: 145px 1fr;
+  width: 213px;
+  height: 287px;
   overflow: hidden;
   background: #fff;
   border: 1px solid #e3e3e3;
@@ -529,12 +391,12 @@ a {
 
 .status {
   position: absolute;
-  top: 25px;
-  left: 28px;
+  top: 14px;
+  left: 14px;
   z-index: 2;
-  padding: 9px 13px;
+  padding: 5px 8px;
   color: #fff;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 700;
   background: #df1714;
   border-radius: 4px;
@@ -543,24 +405,24 @@ a {
 .race-logo {
   display: grid;
   place-items: center;
-  padding-top: 36px;
+  padding-top: 24px;
   text-align: center;
 }
 
 .bandoeng-race {
   color: #285b99;
-  font-size: 18px;
+  font-size: 12px;
   line-height: 0.86;
 }
 
 .bandoeng-race b {
-  font-size: 39px;
+  font-size: 24px;
   letter-spacing: -1px;
 }
 
 .suro-race {
   color: #0fa45f;
-  font-size: 52px;
+  font-size: 33px;
   font-weight: 700;
   line-height: 0.74;
 }
@@ -572,11 +434,11 @@ a {
 .tang-race {
   align-self: center;
   justify-self: center;
-  width: 128px;
-  height: 132px;
-  margin-top: 25px;
+  width: 78px;
+  height: 82px;
+  margin-top: 18px;
   color: #fff;
-  font-size: 58px;
+  font-size: 36px;
   font-weight: 700;
   line-height: 0.75;
   background: #255996;
@@ -584,43 +446,43 @@ a {
 
 .tang-race span {
   display: block;
-  margin-top: 8px;
-  font-size: 17px;
+  margin-top: 6px;
+  font-size: 10px;
 }
 
 .sem-race {
   color: #c61f26;
-  font-size: 37px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 0.85;
 }
 
 .sem-race b {
-  font-size: 32px;
+  font-size: 21px;
 }
 
 .race-info {
-  padding: 26px 23px 25px;
+  padding: 16px 14px 14px;
   border-top: 1px solid #e8e8e8;
 }
 
 .race-info h3 {
-  margin: 0 0 8px;
-  font-size: 22px;
+  margin: 0 0 4px;
+  font-size: 16px;
   line-height: 1.25;
 }
 
 .race-info p {
-  margin: 0 0 26px;
+  margin: 0 0 14px;
   color: #767676;
-  font-size: 20px;
+  font-size: 14px;
 }
 
 .race-info a {
   display: grid;
   place-items: center;
-  height: 55px;
-  font-size: 18px;
+  height: 36px;
+  font-size: 13px;
   font-weight: 700;
   background: #eee;
   border-radius: 5px;
@@ -897,7 +759,7 @@ details p {
   }
 
   .cards-container {
-    grid-template-columns: repeat(4, minmax(220px, 300px));
+    grid-template-columns: repeat(4, 213px);
   }
 
   .footer-main {
@@ -941,12 +803,12 @@ details p {
   }
 
   .voucher-grid {
-    grid-template-columns: repeat(2, minmax(300px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(2, 356px);
+    gap: 16px;
   }
 
   .cards-container {
-    grid-template-columns: repeat(2, minmax(260px, 354px));
+    grid-template-columns: repeat(2, 213px);
   }
 
   .footer-grid {
@@ -981,13 +843,9 @@ details p {
     margin-bottom: 28px;
   }
 
-  .lead,
-  .section-copy {
-    font-size: 19px;
-  }
-
   .voucher-grid {
-    grid-template-columns: minmax(0, 574px);
+    grid-template-columns: repeat(2, minmax(0, 356px));
+    justify-content: center;
   }
 
   .cards-container {
@@ -1093,39 +951,12 @@ details p {
   }
 
   .kompas-logo {
-    min-width: 226px;
-    letter-spacing: -0.7px;
-    transform: none;
+    justify-content: center;
   }
 
-  .kompas-logo .anniversary {
-    font-size: 31px;
-    letter-spacing: -4px;
-  }
-
-  .kompas-logo .anniversary::after {
-    width: 11px;
-    height: 11px;
-    margin-left: -4px;
-    border-width: 4px;
-  }
-
-  .kompas-word {
-    font-size: 37px;
-  }
-
-  .dot-id {
-    width: 22px;
-    height: 22px;
-    font-size: 11px;
-    vertical-align: 9px;
-  }
-
-  .kompas-logo small {
-    left: 88px;
-    top: 34px;
-    font-size: 6px;
-    letter-spacing: 1px;
+  .kompas-logo img {
+    height: 32px;
+    max-width: calc(100vw - 32px);
   }
 
   .main-nav {
@@ -1153,37 +984,10 @@ details p {
   }
 
   .series-logo {
-    gap: 12px;
+    max-width: calc(100vw - 32px);
+    height: auto;
+    max-height: 112px;
     margin-bottom: 30px;
-    transform: none;
-  }
-
-  .mark {
-    width: 56px;
-    height: 56px;
-  }
-
-  .mark span {
-    width: 20px;
-    height: 20px;
-  }
-
-  .mark span:nth-child(1) { left: 23px; }
-  .mark span:nth-child(2) { top: 21px; }
-  .mark span:nth-child(3) { top: 15px; left: 27px; }
-  .mark span:nth-child(4) { top: 36px; left: 10px; }
-  .mark span:nth-child(5) { top: 38px; left: 36px; }
-
-  .series-text strong {
-    font-size: 30px;
-  }
-
-  .series-text small {
-    font-size: 8px;
-  }
-
-  .series-text b {
-    font-size: 13px;
   }
 
   .hero h1 {
@@ -1195,7 +999,6 @@ details p {
   .lead,
   .section-copy {
     max-width: 340px;
-    font-size: 16px;
     line-height: 1.55;
   }
 
@@ -1212,94 +1015,40 @@ details p {
 
   .voucher-card {
     min-height: 0;
-    padding: 48px 22px 24px;
+    padding: 38px 16px 16px;
   }
 
   .voucher-card.featured {
-    padding: 48px 20px 22px;
+    padding: 36px 14px 14px;
   }
 
   .voucher-logos {
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .voucher-logos.multi {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: start;
-    gap: 12px 14px;
+    display: flex;
+    gap: 7px;
   }
 
   .voucher-logos.single {
-    display: grid;
-    grid-template-columns: max-content max-content max-content;
+    display: flex;
     justify-content: start;
   }
 
-  .bandoeng {
-    font-size: 11px;
-  }
-
-  .bandoeng b {
-    font-size: 19px;
-  }
-
-  .suro {
-    font-size: 21px;
-  }
-
-  .tangerang {
-    width: 38px;
-    height: 47px;
-    font-size: 16px;
-  }
-
-  .semarang {
-    font-size: 14px;
-  }
-
-  .plus {
-    font-size: 32px;
-  }
-
-  .device-icon {
-    width: 46px;
-    height: 38px;
-  }
-
-  .device-icon::before,
-  .device-icon::after {
-    bottom: -8px;
-    width: 20px;
-    height: 29px;
-  }
-
-  .device-icon::before {
-    left: -17px;
-  }
-
-  .device-icon::after {
-    right: -17px;
-  }
-
   .voucher-card h2 {
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .price span {
     display: inline-block;
-    font-size: 23px;
+    font-size: 18px;
   }
 
   .desc {
-    min-height: 0;
-    font-size: 16px;
-  }
-
-  .section-title,
-  .faq-title {
-    font-size: 28px;
+    min-height: 47px;
+    font-size: 14px;
   }
 
   .benefit-table {
@@ -1339,12 +1088,13 @@ details p {
   }
 
   .cards-container {
-    grid-template-columns: minmax(0, 354px);
+    grid-template-columns: minmax(0, 213px);
     margin-top: 42px;
   }
 
   .race-card {
-    min-height: 420px;
+    width: 213px;
+    height: 287px;
   }
 
   .faq-list {
@@ -1413,9 +1163,13 @@ details p {
     min-width: 214px;
   }
 
+  .voucher-grid {
+    grid-template-columns: minmax(0, 356px);
+  }
+
   .button {
-    height: 52px;
-    font-size: 17px;
+    height: 40px;
+    font-size: 14px;
   }
 
   .benefit-table .row {
@@ -1423,7 +1177,8 @@ details p {
   }
 
   .race-card {
-    grid-template-rows: 205px auto;
-    min-height: 390px;
+    grid-template-rows: 145px 1fr;
+    width: 213px;
+    height: 287px;
   }
 }
