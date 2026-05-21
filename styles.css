@@ -15,15 +15,17 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   color: var(--text);
   font-family: "PT Sans", Arial, sans-serif;
-  font-size: 20px;
+  font-size: clamp(16px, 1vw, 20px);
   line-height: 1.46;
   background: #fff;
+  overflow-x: clip;
 }
 
 a {
@@ -32,12 +34,14 @@ a {
 }
 
 .container {
-  width: min(100% - 48px, 1500px);
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
+  padding-inline: clamp(16px, 2.5vw, 24px);
 }
 
 .narrow {
-  width: min(100% - 48px, 1120px);
+  max-width: 1120px;
 }
 
 .site-header {
@@ -212,21 +216,22 @@ a {
 .hero h1 {
   margin: 0 auto 39px;
   font-family: "Lora", Georgia, serif;
-  font-size: 43px;
+  font-size: clamp(30px, 3vw, 43px);
   line-height: 1.34;
   letter-spacing: -0.3px;
+  overflow-wrap: break-word;
 }
 
 .lead {
   max-width: 1110px;
   margin: 0 auto 45px;
   color: var(--muted);
-  font-size: 22px;
+  font-size: clamp(17px, 1.55vw, 22px);
 }
 
 .voucher-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 574px));
+  grid-template-columns: repeat(2, minmax(300px, 574px));
   justify-content: center;
   gap: 40px;
 }
@@ -406,7 +411,7 @@ a {
 .section-title {
   margin: 0 0 27px;
   text-align: center;
-  font-size: 34px;
+  font-size: clamp(27px, 2.4vw, 34px);
   line-height: 1.2;
 }
 
@@ -415,7 +420,7 @@ a {
   margin: 0 auto;
   color: var(--muted);
   text-align: center;
-  font-size: 22px;
+  font-size: clamp(17px, 1.55vw, 22px);
 }
 
 .benefit-table {
@@ -500,7 +505,7 @@ a {
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(4, 354px);
+  grid-template-columns: repeat(4, minmax(240px, 354px));
   justify-content: center;
   gap: 35px;
   margin-top: 77px;
@@ -632,7 +637,7 @@ a {
   margin: 0 0 18px;
   color: #111;
   text-align: center;
-  font-size: 41px;
+  font-size: clamp(30px, 2.9vw, 41px);
   line-height: 1.1;
 }
 
@@ -877,9 +882,14 @@ details p {
   color: #777;
 }
 
-@media (max-width: 1500px) {
+@media (max-width: 1600px) {
   .site-header {
-    padding-inline: 64px;
+    padding-inline: clamp(40px, 5vw, 80px);
+  }
+
+  .main-nav {
+    gap: clamp(28px, 3.6vw, 52px);
+    font-size: 18px;
   }
 
   .benefit-table {
@@ -891,11 +901,11 @@ details p {
   }
 
   .footer-main {
-    padding-inline: 64px;
+    padding-inline: clamp(40px, 5vw, 80px);
   }
 
   .footer-grid {
-    grid-template-columns: 1.8fr repeat(3, 0.7fr);
+    grid-template-columns: 1.6fr repeat(3, minmax(120px, 0.7fr));
   }
 
   .footer-grid > div:nth-child(n + 5) {
@@ -903,35 +913,72 @@ details p {
   }
 
   .store-badges {
-    right: 64px;
+    right: clamp(40px, 5vw, 80px);
   }
 
   .footer-bottom {
-    padding-inline: 64px;
+    padding-inline: clamp(40px, 5vw, 80px);
   }
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1240px) {
+  .site-header {
+    align-items: center;
+    gap: 28px;
+    padding: 20px 32px 12px;
+  }
+
+  .main-nav {
+    flex: 1;
+    gap: 32px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+
+  .main-nav a {
+    padding-bottom: 18px;
+  }
+
+  .voucher-grid {
+    grid-template-columns: repeat(2, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .cards-container {
+    grid-template-columns: repeat(2, minmax(260px, 354px));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr repeat(3, minmax(120px, 1fr));
+    gap: 34px;
+  }
+}
+
+@media (max-width: 900px) {
   body {
     font-size: 18px;
   }
 
   .site-header {
+    flex-direction: column;
     align-items: center;
-    padding: 20px 24px;
+    padding: 18px 24px 0;
   }
 
   .main-nav {
-    display: none;
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 0;
+    font-size: 17px;
   }
 
   .hero {
-    min-height: auto;
-    padding-top: 52px;
+    padding: 48px 0 96px;
   }
 
   .hero h1 {
-    font-size: 34px;
+    margin-bottom: 28px;
   }
 
   .lead,
@@ -939,13 +986,20 @@ details p {
     font-size: 19px;
   }
 
-  .voucher-grid,
-  .cards-container {
+  .voucher-grid {
     grid-template-columns: minmax(0, 574px);
   }
 
+  .cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
   .benefit-table {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 100%;
     margin-top: 64px;
     font-size: 18px;
   }
@@ -956,21 +1010,32 @@ details p {
 
   .benefit-table .row {
     display: grid;
-    grid-template-columns: 1fr 90px 90px;
-    gap: 0;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) 112px 112px;
+    gap: 0 10px;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--line);
+    border-radius: 8px;
   }
 
   .benefit-table .row > div {
     min-height: auto;
-    padding: 8px 16px;
+    padding: 6px 0;
     border-left: 0;
   }
 
   .benefit-table .row > div:nth-child(2) {
     grid-column: 1 / -1;
     grid-row: 2;
+    padding-top: 10px;
+  }
+
+  .benefit-table .row > div:nth-child(3),
+  .benefit-table .row > div:nth-child(4) {
+    align-self: start;
+    justify-items: center;
+    min-height: 48px;
+    padding-top: 0;
   }
 
   .benefit-table .row > div:nth-child(3)::after,
@@ -983,6 +1048,17 @@ details p {
 
   .benefit-table .row > div:nth-child(3)::after { content: "Slot"; }
   .benefit-table .row > div:nth-child(4)::after { content: "Pass"; }
+
+  .benefit-table .row > div:nth-child(3):empty::before,
+  .benefit-table .row > div:nth-child(4):empty::before {
+    content: "-";
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    color: #999;
+    font-size: 18px;
+  }
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1000,31 +1076,142 @@ details p {
 }
 
 @media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
   .container,
   .narrow {
-    width: min(100% - 32px, 574px);
+    max-width: 574px;
+    padding-inline: 16px;
   }
 
   .site-header {
     justify-content: center;
+    gap: 13px;
+    padding: 16px 16px 0;
   }
 
   .kompas-logo {
-    min-width: 242px;
-    transform: scale(0.78);
-    transform-origin: center;
+    min-width: 226px;
+    letter-spacing: -0.7px;
+    transform: none;
+  }
+
+  .kompas-logo .anniversary {
+    font-size: 31px;
+    letter-spacing: -4px;
+  }
+
+  .kompas-logo .anniversary::after {
+    width: 11px;
+    height: 11px;
+    margin-left: -4px;
+    border-width: 4px;
+  }
+
+  .kompas-word {
+    font-size: 37px;
+  }
+
+  .dot-id {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    vertical-align: 9px;
+  }
+
+  .kompas-logo small {
+    left: 88px;
+    top: 34px;
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    overflow: visible;
+    width: min(100%, 430px);
+    margin-top: 2px;
+    font-size: 14px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .main-nav a {
+    display: grid;
+    min-height: 43px;
+    place-items: center;
+    padding: 7px 8px 10px;
+  }
+
+  .main-nav a.active::after {
+    bottom: 0;
+    height: 3px;
   }
 
   .series-logo {
-    transform: scale(0.76);
-    margin-bottom: 34px;
+    gap: 12px;
+    margin-bottom: 30px;
+    transform: none;
+  }
+
+  .mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .mark span {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mark span:nth-child(1) { left: 23px; }
+  .mark span:nth-child(2) { top: 21px; }
+  .mark span:nth-child(3) { top: 15px; left: 27px; }
+  .mark span:nth-child(4) { top: 36px; left: 10px; }
+  .mark span:nth-child(5) { top: 38px; left: 36px; }
+
+  .series-text strong {
+    font-size: 30px;
+  }
+
+  .series-text small {
+    font-size: 8px;
+  }
+
+  .series-text b {
+    font-size: 13px;
   }
 
   .hero h1 {
-    font-size: 27px;
+    font-size: 25px;
+    line-height: 1.28;
+    max-width: 330px;
+  }
+
+  .lead,
+  .section-copy {
+    max-width: 340px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .lead {
+    margin-bottom: 36px;
+  }
+
+  .hero,
+  .benefits,
+  .race-section,
+  .faq-section {
+    padding-bottom: 80px;
   }
 
   .voucher-card {
+    min-height: 0;
     padding: 48px 22px 24px;
   }
 
@@ -1034,6 +1221,80 @@ details p {
 
   .voucher-logos {
     flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .voucher-logos.multi {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: start;
+    gap: 12px 14px;
+  }
+
+  .voucher-logos.single {
+    display: grid;
+    grid-template-columns: max-content max-content max-content;
+    justify-content: start;
+  }
+
+  .bandoeng {
+    font-size: 11px;
+  }
+
+  .bandoeng b {
+    font-size: 19px;
+  }
+
+  .suro {
+    font-size: 21px;
+  }
+
+  .tangerang {
+    width: 38px;
+    height: 47px;
+    font-size: 16px;
+  }
+
+  .semarang {
+    font-size: 14px;
+  }
+
+  .plus {
+    font-size: 32px;
+  }
+
+  .device-icon {
+    width: 46px;
+    height: 38px;
+  }
+
+  .device-icon::before,
+  .device-icon::after {
+    bottom: -8px;
+    width: 20px;
+    height: 29px;
+  }
+
+  .device-icon::before {
+    left: -17px;
+  }
+
+  .device-icon::after {
+    right: -17px;
+  }
+
+  .voucher-card h2 {
+    font-size: 21px;
+  }
+
+  .price span {
+    display: inline-block;
+    font-size: 23px;
+  }
+
+  .desc {
+    min-height: 0;
+    font-size: 16px;
   }
 
   .section-title,
@@ -1041,10 +1302,45 @@ details p {
     font-size: 28px;
   }
 
-  .benefits,
-  .race-section,
-  .faq-section {
-    padding-bottom: 100px;
+  .benefit-table {
+    gap: 14px;
+    margin-top: 44px;
+  }
+
+  .benefit-table .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 18px 16px;
+  }
+
+  .benefit-table .row > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .benefit-table .row > div:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .benefit-table .row > div:nth-child(3),
+  .benefit-table .row > div:nth-child(4) {
+    display: grid;
+    grid-template-rows: 24px auto;
+    justify-items: center;
+    min-height: 55px;
+    margin-top: 6px;
+    padding: 10px 8px;
+    background: #f8fbfd;
+    border: 1px solid #e5eaee;
+    border-radius: 6px;
+  }
+
+  .benefit-table ul {
+    padding-left: 18px;
+  }
+
+  .cards-container {
+    grid-template-columns: minmax(0, 354px);
+    margin-top: 42px;
   }
 
   .race-card {
@@ -1056,8 +1352,17 @@ details p {
   }
 
   summary {
-    padding-left: 22px;
+    min-height: 72px;
+    padding: 23px 48px 18px 22px;
     font-size: 17px;
+  }
+
+  summary::after {
+    right: 22px;
+  }
+
+  details p {
+    margin-inline: 22px;
   }
 
   .help-card {
@@ -1077,13 +1382,48 @@ details p {
 
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .store-badges {
     flex-direction: column;
+    gap: 12px;
   }
 
   .footer-bottom {
     padding-inline: 24px;
+  }
+
+  .footer-bottom nav {
+    display: block;
+  }
+
+  .footer-bottom a {
+    display: inline;
+    line-height: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  .main-nav {
+    font-size: 15px;
+  }
+
+  .kompas-logo {
+    min-width: 214px;
+  }
+
+  .button {
+    height: 52px;
+    font-size: 17px;
+  }
+
+  .benefit-table .row {
+    padding: 16px 14px;
+  }
+
+  .race-card {
+    grid-template-rows: 205px auto;
+    min-height: 390px;
   }
 }
