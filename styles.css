@@ -18,6 +18,13 @@ html {
   overflow-x: clip;
 }
 
+#program,
+#keuntungan,
+#rangkaian-lomba,
+#tanya-jawab {
+  scroll-margin-top: 32px;
+}
+
 body {
   margin: 0;
   color: var(--text);
@@ -45,13 +52,18 @@ a {
 }
 
 .site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 32px;
   min-height: 78px;
   padding: 24px 128px 0;
-  background: #fff;
+  background: transparent;
 }
 
 .kompas-logo {
@@ -99,7 +111,7 @@ a {
 }
 
 .hero {
-  padding: 70px 0 142px;
+  padding: 148px 0 142px;
   background:
     radial-gradient(circle at 20% 35%, rgba(223, 241, 255, 0.95) 0 18%, rgba(255, 255, 255, 0) 34%),
     radial-gradient(circle at 78% 37%, rgba(255, 229, 233, 0.9) 0 20%, rgba(255, 255, 255, 0) 39%),
@@ -285,11 +297,15 @@ a {
 
 .benefit-table {
   display: grid;
-  grid-template-columns: 340px 730px 360px 360px;
+  grid-template-columns: 210px 440px 225px 225px;
   justify-content: center;
-  width: min(100%, 1800px);
+  width: min(100%, 1100px);
   margin: 92px auto 0;
-  font-size: 19px;
+  font-size: 14px;
+}
+
+.benefit-table * {
+  font-size: 14px;
 }
 
 .benefit-table .row {
@@ -336,22 +352,16 @@ a {
   display: grid;
   place-items: center;
   color: #fff;
-  font-size: 22px;
+  font-size: 0;
   font-weight: 700;
 }
 
 .check::before {
-  content: "✓";
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  background: #08ba22;
-  border-radius: 4px;
-}
-
-.check {
-  font-size: 0;
+  content: "";
+  display: block;
+  width: 21px;
+  height: 21px;
+  background: url("assets/check.png") center / contain no-repeat;
 }
 
 .race-section {
@@ -375,7 +385,7 @@ a {
 .race-card {
   position: relative;
   display: grid;
-  grid-template-rows: 145px 1fr;
+  grid-template-rows: 150px 1fr;
   width: 213px;
   height: 287px;
   overflow: hidden;
@@ -405,75 +415,45 @@ a {
 .race-logo {
   display: grid;
   place-items: center;
-  padding-top: 24px;
+  padding-top: 18px;
   text-align: center;
 }
 
-.bandoeng-race {
-  color: #285b99;
-  font-size: 12px;
-  line-height: 0.86;
-}
-
-.bandoeng-race b {
-  font-size: 24px;
-  letter-spacing: -1px;
-}
-
-.suro-race {
-  color: #0fa45f;
-  font-size: 33px;
-  font-weight: 700;
-  line-height: 0.74;
-}
-
-.suro-race b {
-  color: #1f5b97;
-}
-
-.tang-race {
-  align-self: center;
-  justify-self: center;
-  width: 78px;
-  height: 82px;
-  margin-top: 18px;
-  color: #fff;
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 0.75;
-  background: #255996;
-}
-
-.tang-race span {
+.race-logo img {
   display: block;
-  margin-top: 6px;
-  font-size: 10px;
+  width: auto;
+  object-fit: contain;
 }
 
-.sem-race {
-  color: #c61f26;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 0.85;
+.race-bandoenk {
+  height: 103px;
 }
 
-.sem-race b {
-  font-size: 21px;
+.race-suroboyo {
+  height: 95px;
+}
+
+.race-tangerang {
+  height: 110px;
+}
+
+.race-semarang {
+  height: 89px;
 }
 
 .race-info {
-  padding: 16px 14px 14px;
+  padding: 13px 14px 14px;
   border-top: 1px solid #e8e8e8;
 }
 
 .race-info h3 {
   margin: 0 0 4px;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.25;
 }
 
 .race-info p {
-  margin: 0 0 14px;
+  margin: 0 0 11px;
   color: #767676;
   font-size: 14px;
 }
@@ -481,7 +461,7 @@ a {
 .race-info a {
   display: grid;
   place-items: center;
-  height: 36px;
+  height: 34px;
   font-size: 13px;
   font-weight: 700;
   background: #eee;
@@ -489,10 +469,14 @@ a {
 }
 
 .faq-section {
+  position: relative;
+  overflow: hidden;
   padding: 0 0 137px;
   background:
-    linear-gradient(180deg, #fff 0 110px, #eef8ff 110px 100%),
-    #eef8ff;
+    radial-gradient(ellipse 58% 36% at 50% 48%, rgba(209, 235, 255, 0.95) 0%, rgba(226, 244, 255, 0.78) 44%, rgba(255, 255, 255, 0) 82%),
+    radial-gradient(ellipse 34% 26% at 24% 55%, rgba(222, 241, 255, 0.72) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 34% 26% at 76% 55%, rgba(222, 241, 255, 0.72) 0%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #fff 0%, #fff 15%, #fafdff 100%);
 }
 
 .faq-title {
@@ -506,10 +490,14 @@ a {
 .faq-list {
   display: grid;
   gap: 28px;
+  justify-content: center;
   margin-top: 67px;
 }
 
 details {
+  width: 842px;
+  height: 80px;
+  max-width: 100%;
   background: #fff;
   border: 1px solid #d0d0d0;
   border-radius: 8px;
@@ -517,8 +505,12 @@ details {
 
 summary {
   position: relative;
-  min-height: 80px;
-  padding: 27px 70px 20px 49px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 78px;
+  min-height: 78px;
+  padding: 0 70px 0 49px;
   font-size: 19px;
   font-weight: 700;
   cursor: pointer;
@@ -532,18 +524,22 @@ summary::-webkit-details-marker {
 summary::after {
   content: "";
   position: absolute;
-  top: 32px;
+  top: 30px;
   right: 31px;
-  width: 13px;
-  height: 13px;
-  border-right: 3px solid #9c9c9c;
-  border-bottom: 3px solid #9c9c9c;
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid #9c9c9c;
+  border-bottom: 2px solid #9c9c9c;
   transform: rotate(45deg);
 }
 
 details[open] summary::after {
-  top: 38px;
+  top: 36px;
   transform: rotate(225deg);
+}
+
+details[open] {
+  height: auto;
 }
 
 details p {
@@ -553,8 +549,17 @@ details p {
 }
 
 .help-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 842px;
+  max-width: 100%;
+  min-height: 234px;
   margin-top: 125px;
-  padding: 74px 62px 69px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 32px 62px;
   text-align: center;
   background: #fff;
   border: 1px solid #d0d0d0;
@@ -563,7 +568,7 @@ details p {
 
 .help-card h3 {
   margin: 0 0 18px;
-  font-size: 30px;
+  font-size: 24px;
   line-height: 1.2;
 }
 
@@ -571,7 +576,7 @@ details p {
   max-width: 930px;
   margin: 0 auto 27px;
   color: #707070;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .wa-button {
@@ -579,11 +584,12 @@ details p {
   grid-template-columns: 21px auto;
   gap: 11px;
   align-items: center;
-  min-width: 426px;
-  height: 59px;
-  padding: 0 28px;
+  justify-content: center;
+  width: 263px;
+  height: 40px;
+  padding: 0 16px;
   color: #fff;
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 700;
   background: var(--green);
   border-radius: 5px;
@@ -600,69 +606,61 @@ details p {
 .footer {
   border-top: 1px solid #cfcfcf;
   background: #fff;
+  font-size: 14px;
 }
 
 .footer-main {
   position: relative;
   max-width: 1840px;
   margin: 0 auto;
-  padding: 64px 128px 71px;
+  padding: 39px 108px 42px;
 }
 
 .footer-logo {
-  margin-bottom: 55px;
+  margin-bottom: 43px;
+}
+
+.footer-logo img {
+  height: 43px;
 }
 
 .store-badges {
   position: absolute;
-  top: 70px;
-  right: 129px;
+  top: 40px;
+  right: 108px;
   display: flex;
-  gap: 25px;
+  align-items: center;
+  gap: 17px;
 }
 
-.store-badges span {
-  display: grid;
-  align-content: center;
-  min-width: 158px;
-  height: 50px;
-  padding-left: 52px;
-  color: #fff;
-  font-size: 10px;
-  line-height: 1;
-  background: #000;
-  border-radius: 7px;
-}
-
-.store-badges span::before {
-  content: "";
-  position: absolute;
-}
-
-.store-badges b {
-  font-size: 20px;
+.store-badges img {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 470px 145px 145px 160px 145px 230px 230px;
-  gap: 52px;
+  grid-template-columns: 392px 118px 118px 135px 115px 183px 164px;
+  justify-content: space-between;
+  gap: 28px;
   align-items: start;
 }
 
 .footer h4 {
-  margin: 0 0 19px;
+  margin: 0 0 11px;
   color: var(--blue);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.35;
 }
 
 .footer p,
 .footer a {
   display: block;
-  margin: 0 0 17px;
+  margin: 0 0 12px;
   color: #333;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .address p {
@@ -670,7 +668,7 @@ details p {
 }
 
 .address h4:nth-of-type(2) {
-  margin-top: 35px;
+  margin-top: 28px;
 }
 
 .address b {
@@ -678,17 +676,17 @@ details p {
 }
 
 .contact b {
-  font-size: 17px;
+  font-size: 14px;
 }
 
 .social a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 188px;
-  min-height: 42px;
-  margin-bottom: 9px;
-  padding: 6px 11px;
+  gap: 8px;
+  width: 140px;
+  min-height: 36px;
+  margin-bottom: 8px;
+  padding: 5px 8px;
   border: 1px solid #cfcfcf;
   border-radius: 8px;
 }
@@ -696,8 +694,8 @@ details p {
 .social i {
   display: inline-grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 23px;
+  height: 23px;
   color: #fff;
   font-style: normal;
   border-radius: 6px;
@@ -717,9 +715,9 @@ details p {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 24px;
-  min-height: 106px;
-  padding: 0 129px;
+  gap: 20px;
+  min-height: 164px;
+  padding: 0 108px 78px;
   color: #fff;
   background: #050505;
   border-bottom: 7px solid #0068b7;
@@ -740,7 +738,7 @@ details p {
 
 .footer-bottom a + a::before {
   content: "·";
-  margin: 0 15px;
+  margin: 0 10px;
   color: #777;
 }
 
@@ -755,7 +753,8 @@ details p {
   }
 
   .benefit-table {
-    grid-template-columns: 240px minmax(380px, 650px) 190px 190px;
+    grid-template-columns: 210px 440px 225px 225px;
+    width: min(100%, 1100px);
   }
 
   .cards-container {
@@ -767,7 +766,9 @@ details p {
   }
 
   .footer-grid {
-    grid-template-columns: 1.6fr repeat(3, minmax(120px, 0.7fr));
+    grid-template-columns: minmax(290px, 340px) 90px 90px 110px 90px 150px 140px;
+    justify-content: space-between;
+    gap: 18px;
   }
 
   .footer-grid > div:nth-child(n + 5) {
@@ -808,7 +809,7 @@ details p {
   }
 
   .cards-container {
-    grid-template-columns: repeat(2, 213px);
+    grid-template-columns: repeat(4, 213px);
   }
 
   .footer-grid {
@@ -859,7 +860,7 @@ details p {
     gap: 18px;
     width: 100%;
     margin-top: 64px;
-    font-size: 18px;
+    font-size: 14px;
   }
 
   .benefit-table .header {
@@ -1102,8 +1103,9 @@ details p {
   }
 
   summary {
-    min-height: 72px;
-    padding: 23px 48px 18px 22px;
+    height: 78px;
+    min-height: 78px;
+    padding: 0 48px 0 22px;
     font-size: 17px;
   }
 
@@ -1117,12 +1119,14 @@ details p {
 
   .help-card {
     margin-top: 80px;
-    padding: 44px 22px;
+    min-height: 234px;
+    padding: 32px 22px;
   }
 
   .wa-button {
     min-width: 0;
-    width: 100%;
+    width: min(100%, 263px);
+    height: 40px;
     font-size: 16px;
   }
 
